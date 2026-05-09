@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maji Media — Social Media Management for Local Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--black:#0D0D0D;
+--white:#FAFAF7;
+--cream:#F4F1E8;
+--gold:#C9A84C;
+--gold-light:#F0DFA0;
+--green:#1D4D2E;
+--green-mid:#2E6B42;
+--text-muted:#6B6B60;
+--border:#E2DDD0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,250,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--black);text-decoration:none;letter-spacing:-0.01em}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--black);font-size:0.875rem;font-weight:400;letter-spacing:0.02em;opacity:0.7;transition:opacity 0.2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{background:var(--black);color:var(--white)!important;opacity:1!important;padding:0.6rem 1.4rem;border-radius:100px;font-size:0.875rem!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--green)!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:0;right:0;width:55%;height:100%;background:var(--cream);clip-path:polygon(8% 0, 100% 0, 100% 100%, 0% 100%);z-index:0}
+.hero-tag{font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;position:relative;z-index:1}
+.hero-headline{font-family:'Instrument Serif',serif;font-size:clamp(3rem,6vw,5.5rem);line-height:1.05;letter-spacing:-0.02em;max-width:780px;position:relative;z-index:1;margin-bottom:2rem}
+.hero-headline em{font-style:italic;color:var(--green)}
+.hero-sub{font-size:1.1rem;color:var(--text-muted);max-width:480px;line-height:1.7;position:relative;z-index:1;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1rem;align-items:center;position:relative;z-index:1;flex-wrap:wrap}
+.btn-primary{background:var(--black);color:var(--white);padding:1rem 2.2rem;border-radius:100px;text-decoration:none;font-size:0.95rem;font-weight:500;transition:background 0.2s,transform 0.15s}
+.btn-primary:hover{background:var(--green);transform:translateY(-1px)}
+.btn-outline{border:1.5px solid var(--black);color:var(--black);padding:1rem 2.2rem;border-radius:100px;text-decoration:none;font-size:0.95rem;font-weight:400;transition:all 0.2s}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+.hero-stats{display:flex;gap:3rem;position:relative;z-index:1;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border)}
+.stat-item .stat-num{font-family:'Instrument Serif',serif;font-size:2.5rem;color:var(--black)}
+.stat-item .stat-label{font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;letter-spacing:0.05em;text-transform:uppercase}
+
+/* MARQUEE */
+.marquee-section{padding:1.5rem 0;background:var(--green);overflow:hidden}
+.marquee-track{display:flex;gap:3rem;animation:marquee 20s linear infinite;white-space:nowrap}
+.marquee-item{font-size:0.875rem;font-weight:500;color:rgba(255,255,255,0.8);letter-spacing:0.1em;text-transform:uppercase;flex-shrink:0}
+.marquee-dot{color:var(--gold-light);margin-right:3rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION BASE */
+section{padding:6rem 4rem}
+.section-tag{font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-headline{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-0.02em;margin-bottom:1.5rem}
+.section-sub{font-size:1rem;color:var(--text-muted);line-height:1.75;max-width:520px}
+
+/* PROBLEM SECTION */
+.problem-section{background:var(--black);color:var(--white)}
+.problem-section .section-tag{color:var(--gold)}
+.problem-section .section-headline{color:var(--white)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);margin-top:3.5rem;border:1px solid rgba(255,255,255,0.08)}
+.problem-cell{padding:2.5rem;background:var(--black)}
+.problem-cell:hover{background:#141414}
+.problem-icon{font-size:1.75rem;margin-bottom:1.25rem}
+.problem-title{font-size:1.1rem;font-weight:500;color:var(--white);margin-bottom:0.75rem}
+.problem-desc{font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.7}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.service-card{padding:2.5rem;background:var(--cream);border-radius:16px;position:relative;overflow:hidden;transition:transform 0.2s}
+.service-card:hover{transform:translateY(-4px)}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.service-num{font-family:'Instrument Serif',serif;font-size:3rem;color:var(--border);line-height:1;margin-bottom:1.5rem}
+.service-title{font-size:1.1rem;font-weight:500;margin-bottom:0.75rem}
+.service-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.7}
+.service-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.tag{font-size:0.75rem;background:var(--white);padding:0.3rem 0.75rem;border-radius:100px;color:var(--text-muted);border:1px solid var(--border)}
+
+/* PROCESS */
+.process-section{background:var(--cream)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:2rem;left:10%;right:10%;height:1px;background:var(--border);z-index:0}
+.step{position:relative;z-index:1}
+.step-circle{width:4rem;height:4rem;border-radius:50%;background:var(--white);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-family:'Instrument Serif',serif;font-size:1.25rem;color:var(--green)}
+.step-title{font-size:1rem;font-weight:500;margin-bottom:0.5rem}
+.step-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.65}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem;align-items:start}
+.result-card{padding:2.5rem;background:var(--cream);border-radius:16px}
+.result-metric{font-family:'Instrument Serif',serif;font-size:3.5rem;color:var(--green);line-height:1;margin-bottom:0.5rem}
+.result-label{font-size:1rem;font-weight:500;margin-bottom:0.5rem}
+.result-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.65}
+.result-card.dark{background:var(--black);color:var(--white)}
+.result-card.dark .result-metric{color:var(--gold)}
+.result-card.dark .result-desc{color:rgba(255,255,255,0.5)}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--green);color:var(--white)}
+.testimonials-section .section-tag{color:var(--gold-light)}
+.testimonials-section .section-headline{color:var(--white)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.testimonial{padding:2rem;background:rgba(255,255,255,0.07);border-radius:12px;border:1px solid rgba(255,255,255,0.1)}
+.testimonial-text{font-size:0.95rem;line-height:1.75;color:rgba(255,255,255,0.85);margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:0.75rem}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:0.875rem;color:var(--black);flex-shrink:0}
+.author-name{font-size:0.875rem;font-weight:500;color:var(--white)}
+.author-biz{font-size:0.8rem;color:rgba(255,255,255,0.5)}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.price-card{padding:2.5rem;border-radius:16px;border:1.5px solid var(--border)}
+.price-card.featured{background:var(--black);border-color:var(--black);color:var(--white)}
+.price-badge{font-size:0.75rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.price-name{font-family:'Instrument Serif',serif;font-size:1.75rem;margin-bottom:0.5rem}
+.price-amount{font-size:3rem;font-weight:300;line-height:1;margin-bottom:0.5rem}
+.price-amount span{font-size:1rem;color:var(--text-muted)}
+.price-card.featured .price-amount span{color:rgba(255,255,255,0.5)}
+.price-divider{height:1px;background:var(--border);margin:1.5rem 0}
+.price-card.featured .price-divider{background:rgba(255,255,255,0.15)}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem}
+.price-features li{font-size:0.875rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:0.5rem}
+.price-card.featured .price-features li{color:rgba(255,255,255,0.7)}
+.check{color:var(--green);font-weight:500}
+.price-card.featured .check{color:var(--gold)}
+.price-btn{display:block;text-align:center;padding:0.9rem;border-radius:100px;text-decoration:none;font-size:0.9rem;font-weight:500;transition:all 0.2s;border:1.5px solid var(--black);color:var(--black)}
+.price-btn:hover{background:var(--black);color:var(--white)}
+.price-card.featured .price-btn{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.price-card.featured .price-btn:hover{background:var(--gold-light)}
+
+/* CTA */
+.cta-section{background:var(--cream);text-align:center;padding:8rem 4rem}
+.cta-section .section-headline{max-width:640px;margin:0 auto 1.5rem}
+.cta-section .section-sub{margin:0 auto 3rem;text-align:center}
+.cta-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--black);color:rgba(255,255,255,0.6);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Instrument Serif',serif;font-size:1.25rem;color:var(--white)}
+.footer-logo span{color:var(--gold)}
+.footer-links{display:flex;gap:2rem;list-style:none}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,0.5);font-size:0.85rem;transition:color 0.2s}
+.footer-links a:hover{color:var(--white)}
+.footer-copy{font-size:0.8rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+nav{padding:1.25rem 2rem}
+.hero{padding:7rem 2rem 3rem}
+.hero-bg{width:100%;clip-path:none;opacity:0.3}
+section{padding:4rem 2rem}
+.services-grid,.process-steps,.testimonials-grid,.pricing-grid{grid-template-columns:1fr}
+.problem-grid,.results-grid{grid-template-columns:1fr}
+.hero-stats{flex-wrap:wrap;gap:2rem}
+footer{flex-direction:column;align-items:flex-start}
+.nav-links{display:none}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag,.hero-headline,.hero-sub,.hero-actions,.hero-stats{animation:fadeUp 0.7s ease both}
+.hero-tag{animation-delay:0.1s}
+.hero-headline{animation-delay:0.2s}
+.hero-sub{animation-delay:0.3s}
+.hero-actions{animation-delay:0.4s}
+.hero-stats{animation-delay:0.5s}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Maji<span>.</span>Media</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-tag">Social Media Management</p>
+  <h1 class="hero-headline">Your reputation deserves<br><em>better visibility.</em></h1>
+  <p class="hero-sub">We help local service businesses turn their expertise into content that attracts clients — without them lifting a finger.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Get a Free Audit</a>
+    <a href="#services" class="btn-outline">See What We Do</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">Avg. engagement increase</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">60</div>
+      <div class="stat-label">Days to see results</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Done for you</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Instagram Management</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Facebook Growth</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Short-Form Video</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Reels Strategy</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Lead Generation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Content Creation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Local Visibility</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Instagram Management</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Facebook Growth</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Short-Form Video</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Reels Strategy</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Lead Generation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Content Creation</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Local Visibility</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<section class="problem-section">
+  <p class="section-tag">The Problem</p>
+  <h2 class="section-headline" style="color:#fff;max-width:560px">Great businesses losing clients to weaker competitors — because of social media</h2>
+  <div class="problem-grid">
+    <div class="problem-cell">
+      <div class="problem-icon">📉</div>
+      <div class="problem-title">Posting without results</div>
+      <div class="problem-desc">You post occasionally, get 2–3 likes, and wonder why it's not working. Without strategy, content doesn't convert.</div>
+    </div>
+    <div class="problem-cell">
+      <div class="problem-icon">👻</div>
+      <div class="problem-title">Invisible to new clients</div>
+      <div class="problem-desc">78% of people research service businesses on social before calling. If you're not there, a competitor gets the call.</div>
+    </div>
+    <div class="problem-cell">
+      <div class="problem-icon">🎥</div>
+      <div class="problem-title">Missing video entirely</div>
+      <div class="problem-desc">Reels and short-form video drive 3× more reach than static posts. Most local businesses haven't touched it.</div>
+    </div>
+    <div class="problem-cell">
+      <div class="problem-icon">⏱️</div>
+      <div class="problem-title">No time to do it right</div>
+      <div class="problem-desc">You have a business to run. You can't also be a content strategist, videographer, and community manager.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-tag">What We Do</p>
+  <h2 class="section-headline">Everything your brand needs.<br>Nothing you have to manage.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Instagram & Facebook Management</div>
+      <div class="service-desc">Consistent, professional posting that builds trust and generates inbound calls from local clients who are ready to buy.</div>
+      <div class="service-tags">
+        <span class="tag">Content Calendar</span>
+        <span class="tag">Scheduling</span>
+        <span class="tag">Engagement</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Short-Form Video & Reels</div>
+      <div class="service-desc">We script, direct, and edit video content that showcases your work and puts you in front of thousands of local prospects.</div>
+      <div class="service-tags">
+        <span class="tag">Reels</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">YouTube Shorts</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Brand Identity & Visual Design</div>
+      <div class="service-desc">Cohesive graphics, templates, and a visual identity that makes your business look as good as it actually is.</div>
+      <div class="service-tags">
+        <span class="tag">Logos</span>
+        <span class="tag">Templates</span>
+        <span class="tag">Visual Identity</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">LinkedIn Growth</div>
+      <div class="service-desc">For B2B service businesses — we build your presence with content that attracts facility managers, contractors, and commercial clients.</div>
+      <div class="service-tags">
+        <span class="tag">Thought Leadership</span>
+        <span class="tag">Lead Gen</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">Community & Engagement</div>
+      <div class="service-desc">We respond to comments, handle DMs, and build genuine relationships with your audience — so your pages feel alive.</div>
+      <div class="service-tags">
+        <span class="tag">DM Management</span>
+        <span class="tag">Community Building</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Monthly Strategy & Reporting</div>
+      <div class="service-desc">Clear reports every month showing what's working, what's growing, and what we're doing next. No guesswork.</div>
+      <div class="service-tags">
+        <span class="tag">Analytics</span>
+        <span class="tag">Growth Reports</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <p class="section-tag">How It Works</p>
+  <h2 class="section-headline">Up and running in 7 days</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-circle">1</div>
+      <div class="step-title">Free Audit Call</div>
+      <div class="step-desc">We review your current social presence and identify exactly where you're losing visibility and leads.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">2</div>
+      <div class="step-title">Strategy & Onboarding</div>
+      <div class="step-desc">We build a custom content strategy for your business, audience, and goals. You approve it once and we run.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <div class="step-title">We Create & Post</div>
+      <div class="step-desc">Content goes live on a consistent schedule. You focus on your business. We handle everything else.</div>
+    </div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <div class="step-title">Grow & Report</div>
+      <div class="step-desc">Monthly reports track your growth. We refine the strategy based on what's working best for your audience.</div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <p class="section-tag">Results</p>
+  <h2 class="section-headline">What happens when local businesses<br>get serious about social</h2>
+  <div class="results-grid">
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+      <div class="result-card">
+        <div class="result-metric">+340%</div>
+        <div class="result-label">Profile visits in 90 days</div>
+        <div class="result-desc">For a residential plumbing contractor in Sacramento after launching a consistent Reels strategy.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-metric">8 leads</div>
+        <div class="result-label">In the first month</div>
+        <div class="result-desc">A family-owned HVAC company went from zero inbound social leads to 8 qualified calls in 30 days.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+      <div class="result-card dark">
+        <div class="result-metric">$1 spent → $11 returned</div>
+        <div class="result-label" style="color:#fff">Average ROI for our clients</div>
+        <div class="result-desc">One commercial HVAC contract from a single Instagram post covered 8 months of our fee.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-metric">60 days</div>
+        <div class="result-label">Average time to first results</div>
+        <div class="result-desc">Most clients see measurable growth in reach, engagement, and inbound leads within the first two months.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <p class="section-tag">Testimonials</p>
+  <h2 class="section-headline">What our clients say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-text">"We'd been in business 20 years and never had someone call us because they found us on Instagram. Within 6 weeks of working with Maji Media, it happened three times in one week."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">Mike R.</div>
+          <div class="author-biz">Owner, Riverside Plumbing Co.</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">"I was skeptical. But they sent me a free sample of content before we even signed anything. It looked better than anything I'd ever posted myself. I signed that week."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">JT</div>
+        <div>
+          <div class="author-name">James T.</div>
+          <div class="author-biz">Director, Bay Valley HVAC</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-text">"They handle everything. I literally don't do anything except answer the new calls that come in. That's the kind of help a busy business owner actually needs."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">SC</div>
+        <div>
+          <div class="author-name">Sandra C.</div>
+          <div class="author-biz">Owner, SoCal Mechanical Services</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <p class="section-tag">Pricing</p>
+  <h2 class="section-headline">Simple, transparent pricing</h2>
+  <p class="section-sub">No hidden fees. No long-term lock-ins. Cancel anytime.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-badge">Starter</div>
+      <div class="price-name">Essentials</div>
+      <div class="price-amount">$500<span>/mo</span></div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> 12 posts/month (Instagram + Facebook)</li>
+        <li><span class="check">✓</span> 4 short-form videos/month</li>
+        <li><span class="check">✓</span> Custom graphics & captions</li>
+        <li><span class="check">✓</span> Monthly performance report</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge" style="color:var(--gold-light)">Most Popular</div>
+      <div class="price-name" style="color:#fff">Growth</div>
+      <div class="price-amount" style="color:#fff">$900<span>/mo</span></div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> 20 posts/month across 3 platforms</li>
+        <li><span class="check">✓</span> 8 Reels/short-form videos</li>
+        <li><span class="check">✓</span> Community management & DMs</li>
+        <li><span class="check">✓</span> LinkedIn management included</li>
+        <li><span class="check">✓</span> Bi-weekly strategy calls</li>
+        <li><span class="check">✓</span> Full analytics dashboard</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get Started</a>
+    </div>
+    <div class="price-card">
+      <div class="price-badge">For scaling businesses</div>
+      <div class="price-name">Authority</div>
+      <div class="price-amount">$1,500<span>/mo</span></div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Unlimited posts & platforms</li>
+        <li><span class="check">✓</span> 16 videos/month + editing</li>
+        <li><span class="check">✓</span> Full brand management</li>
+        <li><span class="check">✓</span> Paid ads strategy & management</li>
+        <li><span class="check">✓</span> Weekly calls + priority support</li>
+        <li><span class="check">✓</span> Lead generation campaigns</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <p class="section-tag" style="text-align:center">Ready to grow?</p>
+  <h2 class="section-headline">Let's see what your business is leaving on the table.</h2>
+  <p class="section-sub">Book a free 15-minute audit call. We'll show you exactly what's missing from your social media and what it would take to fix it — no obligation.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@majimedia.com" class="btn-primary">Book a Free Audit Call</a>
+    <a href="mailto:hello@majimedia.com" class="btn-outline">Send Us a Message</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Maji<span>.</span>Media</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Maji Media. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
